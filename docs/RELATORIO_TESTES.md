@@ -33,12 +33,21 @@ Estados: **AP** = aprovado, **RE** = reprovado, **BL** = bloqueado.
 - **README.** A demonstração do README funciona do começo ao fim. Há uma frase informal no texto ("nome qualquer q eu botei kk") que vale revisar antes de uma entrega formal.
 - **Chave privada sem senha.** O `keygen` grava a chave privada sem proteção por senha. O grupo declara isso como limitação e o nosso projeto tem a mesma. Fica registrado só como ponto de atenção.
 
-## 3. Limitações desta avaliação
+## 3. Não conformidades
+
+Não foram observadas não conformidades nos testes executados (T01 a T08).
+
+## 4. Limitações desta avaliação
 
 - Testamos apenas em Windows 11 com PowerShell. As instruções de Bash (Linux e macOS) do README não foram executadas por nós.
 - A interoperabilidade (T08) foi testada em um sentido: assinatura nossa verificada pela ferramenta deles. A ferramenta deles produz o mesmo formato (PEM, assinatura binária de 64 bytes), e a verificação independente com `cryptography` e OpenSSL confirma que o formato é padrão.
 - Não avaliamos desempenho nem arquivos grandes.
 
-## 4. Conclusão
+## 5. Conclusão técnica
 
-A ferramenta do Grupo 12 atende o que a especificação da Etapa 1 pede. Não encontramos defeitos nos testes T01 a T08. Os arquivos de evidência estão em `docs/evidencias/` deste repositório.
+- **Atendimento aos requisitos:** a ferramenta do Grupo 12 atende o que a especificação da Etapa 1 pede nos pontos cobertos por T01 a T08.
+- **Interoperabilidade (T08):** aprovada. Ela verificou a assinatura produzida pela nossa ferramenta.
+- **Problemas e limitações:** nenhum defeito encontrado. Ficam como pontos de atenção a chave privada sem senha e a frase informal no README.
+- **Classificação final: Conforme.** Todos os testes obrigatórios aplicáveis foram aprovados.
+
+Os arquivos de evidência estão em `docs/evidencias/` deste repositório.
