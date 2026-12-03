@@ -1,0 +1,182 @@
+=== Validacao cruzada: grupo 12 (davi-cam/seguranca-criptografica), tag v1.0-entrega, commit 1c3c5ec ===
+Data: 2026-12-02 22:16  Python: Python 3.13.7
+
+##### T01
+
+>>> python -m venv .venv
+
+[codigo de saida: 0]
+
+>>> pip install -r requirements.txt
+Collecting cryptography==48.0.0 (from -r requirements.txt (line 1))
+  Downloading cryptography-48.0.0-cp311-abi3-win_amd64.whl.metadata (4.3 kB)
+Collecting cffi>=2.0.0 (from cryptography==48.0.0->-r requirements.txt (line 1))
+  Using cached cffi-2.1.1-cp313-cp313-win_amd64.whl.metadata (2.6 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography==48.0.0->-r requirements.txt (line 1))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading cryptography-48.0.0-cp311-abi3-win_amd64.whl (3.8 MB)
+   ---------------------------------------- 3.8/3.8 MB 11.4 MB/s  0:00:00
+Using cached cffi-2.1.1-cp313-cp313-win_amd64.whl (185 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: pycparser, cffi, cryptography
+
+Successfully installed cffi-2.1.1 cryptography-48.0.0 pycparser-3.12
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: repo\.venv\Scripts\python.exe -m pip install --upgrade pip
+[codigo de saida: 0]
+
+>>> cryptosafe.py --help
+CrypSafe | Integridade e assinatura digital de arquivos
+  python cryptosafe.py keygen CHAVE_PRIVADA CHAVE_PUBLICA
+    Gera um par de chaves Ed25519.
+  python cryptosafe.py hash ARQUIVO
+    Calcula o SHA-256 do arquivo.
+  python cryptosafe.py check ARQUIVO HASH_REFERENCIA
+    Compara o SHA-256 com a referência.
+  python cryptosafe.py sign ARQUIVO CHAVE_PRIVADA ASSINATURA
+    Assina o arquivo.
+  python cryptosafe.py verify ARQUIVO CHAVE_PUBLICA ASSINATURA
+    Verifica a assinatura do arquivo.
+[codigo de saida: 0]
+
+##### T02
+ferramenta: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+Get-FileHash: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+vetor NIST SHA-256('abc'): ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+declaracao.txt ferramenta: 88713fe4f422b27e13512eb864614c4463963ac981253170ec166f85b16b9cff
+declaracao.txt Get-FileHash: 88713fe4f422b27e13512eb864614c4463963ac981253170ec166f85b16b9cff
+declaracao.txt hashlib: 88713fe4f422b27e13512eb864614c4463963ac981253170ec166f85b16b9cff
+T02 resultado: True
+
+>>> check (hash correto)
+O hash corresponde à referência.
+[codigo de saida: 0]
+
+##### T03
+hash original: 88713fe4f422b27e13512eb864614c4463963ac981253170ec166f85b16b9cff
+hash alterado: afa5d8cb96d101d90bab02b64d5c5d139fdd0af6c80ef7dfc0b19a3ae093f644
+
+>>> check alterado vs hash original
+O hash diverge da referência.
+[codigo de saida: 1]
+
+>>> check original vs hash original
+O hash corresponde à referência.
+[codigo de saida: 0]
+
+##### T04
+
+>>> keygen
+Par de chaves Ed25519 gerado.
+[codigo de saida: 0]
+--- cabecalhos PEM ---
+-----BEGIN PRIVATE KEY-----
+-----BEGIN PUBLIC KEY-----
+
+>>> carregar com cryptography (independente)
+Ed25519PrivateKey Ed25519PublicKey
+par coerente: True
+privada PKCS8 sem senha: ok
+[codigo de saida: 0]
+
+>>> openssl pkey -in priv -noout -text
+ED25519 Private-Key:
+priv:
+    46:aa:e2:5f:53:0f:59:63:04:84:48:80:e5:db:04:
+    f2:3b:c9:77:eb:5d:cd:7a:e1:73:39:ce:71:3d:53:
+    f3:e2
+pub:
+    14:10:20:17:7c:33:a3:31:7b:50:ba:74:95:9d:2d:
+    6d:90:62:e6:5f:1e:92:c8:2a:3d:3a:16:9e:94:90:
+    ac:e3
+[codigo de saida: 0]
+
+>>> openssl pkey -pubin -in pub -noout -text
+ED25519 Public-Key:
+pub:
+    14:10:20:17:7c:33:a3:31:7b:50:ba:74:95:9d:2d:
+    6d:90:62:e6:5f:1e:92:c8:2a:3d:3a:16:9e:94:90:
+    ac:e3
+[codigo de saida: 0]
+
+##### T05
+
+>>> sign
+Assinatura gerada.
+[codigo de saida: 0]
+tamanho da assinatura: 64 bytes
+
+>>> verify original
+Assinatura válida.
+[codigo de saida: 0]
+
+>>> verificacao independente (cryptography)
+assinatura valida (biblioteca independente)
+[codigo de saida: 0]
+
+##### T06
+
+>>> verify arquivo alterado (1 byte a mais)
+Assinatura inválida.
+[codigo de saida: 1]
+
+>>> verify arquivo com 1 byte trocado
+Assinatura inválida.
+[codigo de saida: 1]
+
+##### T07
+
+>>> keygen (segundo par)
+Par de chaves Ed25519 gerado.
+[codigo de saida: 0]
+
+>>> verify com chave publica errada
+Assinatura inválida.
+[codigo de saida: 1]
+
+##### T08
+
+>>> ferramenta do avaliador: keygen
+Chave privada gravada em: work\priv-grupo2.pem
+Chave pública gravada em: work\pub-grupo2.pem
+Atenção: a chave privada não tem senha. Não compartilhe nem versione.
+[codigo de saida: 0]
+
+>>> ferramenta do avaliador: sign
+Assinatura gravada em: work\decl-grupo2.sig
+[codigo de saida: 0]
+assinatura do avaliador: 64 bytes
+
+>>> ferramenta avaliada: verify
+Assinatura válida.
+[codigo de saida: 0]
+
+>>> controle negativo: avaliada verify com chave do avaliado
+Assinatura inválida.
+[codigo de saida: 1]
+
+##### EXTRA: testes unitarios do grupo avaliado
+
+>>> unittest
+python.exe : test_arquivo_inexistente (test_cryptosafe.CrypSafeTests.test_arquivo_inexistente) ... ok
+No rodar_testes.ps1:106 caractere:18
++ Run 'unittest' { & $py -m unittest discover -s tests -v } | Out-Null
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_arquivo_in...istente) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_assinatura_com_tamanho_invalido (test_cryptosafe.CrypSafeTests.test_assinatura_com_tamanho_invalido) ... ok
+test_chave_incompativel (test_cryptosafe.CrypSafeTests.test_chave_incompativel) ... ok
+test_ti01_hash_conhecido (test_cryptosafe.CrypSafeTests.test_ti01_hash_conhecido) ... ok
+test_ti02_hash_diverge_apos_alteracao (test_cryptosafe.CrypSafeTests.test_ti02_hash_diverge_apos_alteracao) ... ok
+test_ti03_par_de_chaves_pem (test_cryptosafe.CrypSafeTests.test_ti03_par_de_chaves_pem) ... ok
+test_ti04_assinatura_do_arquivo_original (test_cryptosafe.CrypSafeTests.test_ti04_assinatura_do_arquivo_original) ... 
+ok
+test_ti05_arquivo_alterado (test_cryptosafe.CrypSafeTests.test_ti05_arquivo_alterado) ... ok
+test_ti06_outra_chave_publica (test_cryptosafe.CrypSafeTests.test_ti06_outra_chave_publica) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.678s
+
+OK
+[codigo de saida: 0]

@@ -6,3 +6,5 @@ __pycache__/
 # apenas material publico de exemplo e versionado
 !exemplos/chave_publica.pem
 !exemplos/documento.txt.sig
+!docs/evidencias/*.pem
+!docs/evidencias/*.sig
