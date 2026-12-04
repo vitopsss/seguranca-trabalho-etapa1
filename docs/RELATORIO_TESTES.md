@@ -4,6 +4,7 @@
 **Grupo avaliador (Grupo 2):** João Victor Passos Lima, Luiz André, Antônio Lúcio
 **Grupo avaliado (Grupo 12):** Davi Camargo e Ester Lohana
 **Repositório avaliado:** https://github.com/davi-cam/seguranca-criptografica
+**Issue aberta no repositório avaliado:** https://github.com/davi-cam/seguranca-criptografica/issues/1
 **Versão testada:** tag `v1.0-entrega`, commit `1c3c5ec`
 **Ferramenta avaliada:** `cryptosafe.py` (CrypSafe)
 **Data dos testes:** 02/12/2026
